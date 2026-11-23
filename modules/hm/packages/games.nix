@@ -8,5 +8,6 @@
     winetricks
     steam
     vulkan-tools
+    deadlock-mod-manager
   ];
 }
