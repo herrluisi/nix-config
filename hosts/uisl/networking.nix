@@ -65,4 +65,26 @@
     enable = true;
     useRoutingFeatures = "client";
   };
+
+
+  # 1. Secret per sops-nix bereitstellen
+  sops.secrets."secshell.pem" = {
+    sopsFile = ./secrets/secshell.pem;
+    format = "binary";
+    mode = "0444";
+  };
+
+  security.pki.installCACerts = false;
+  system.activationScripts.customCaBundle = {
+    deps = [ "setupSecrets" ];
+    text = ''
+      mkdir -p /etc/ssl/certs /etc/pki/tls/certs
+      cat ${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt \
+          ${config.sops.secrets."secshell.pem".path} \
+          > /etc/ssl/certs/ca-certificates.crt
+
+      ln -sf /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-bundle.crt
+      ln -sf /etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt
+    '';
+  };
 }
