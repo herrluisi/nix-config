@@ -61,24 +61,8 @@
   };
 
   # tailscale
-  # 1. Tailscale-Dienst aktivieren
   services.tailscale = {
     enable = true;
-
-    # Optional: Routing-Features aktivieren
-    # "client" = Exit-Nodes anderer Geräte nutzen
-    # "server" = Dieses Gerät als Exit-Node oder Subnet-Router anbieten
-    # "both"   = Beides gleichzeitig
     useRoutingFeatures = "client";
-
-    # Optional: Vollständig automatischer Login via Auth-Key (empfohlen mit sops-nix oder agenix)
-    # authKeyFile = "/run/secrets/tailscale_authkey";
-
-    # Optional: Flags, die automatisch an `tailscale up` übergeben werden
-    # extraUpFlags = [
-    #   "--ssh"                  # Tailscale SSH aktivieren
-    #   "--accept-routes"        # Routen von Subnet-Routern akzeptieren
-    #   # "--advertise-exit-node" # Dieses Gerät als Exit-Node anbieten
-    # ];
   };
 }
