@@ -66,8 +66,6 @@
     useRoutingFeatures = "client";
   };
 
-
-  # 1. Secret per sops-nix bereitstellen
   sops.secrets."secshell.pem" = {
     sopsFile = ./secrets/secshell.pem;
     format = "binary";
