@@ -13,7 +13,7 @@ creation_rules:
       - pgp: [ *admin_uisl ]
         age: [ *framework ]
 
-  - path_regex: secrets/secshell.pem
+  - path_regex: hosts/uisl/secshell.pem
     key_groups:
       - pgp: [ *admin_uisl ]
         age: [ *framework ]
